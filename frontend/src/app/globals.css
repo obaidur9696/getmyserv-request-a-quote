@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist), "Segoe UI", system-ui, sans-serif;
+}
+
+@theme {
+  --color-canvas: #f7f8fd;
+  --color-surface: #fff;
+  --color-ink: #151935;
+  --color-muted: #555f79;
+  --color-line: #e1e5f1;
+  --color-brand: #5142da;
+  --color-brand-dark: #3929ac;
+  --color-brand-soft: #eeebff;
+  --color-teal: #087969;
+  --color-mint: #d9faf1;
+  --color-danger: #b12648;
+  --radius-card: 1.375rem;
+  --radius-control: 0.875rem;
+  --shadow-card: 0 2px 4px #212b5b05, 0 12px 36px -16px #25356c26;
+  --shadow-raised: 0 18px 44px -16px #31377c38, 0 4px 8px #212b5b08;
+  --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  body {
+    min-height: 100svh;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    isolation: isolate;
+  }
+
+  /* Keep color near the top and leave long lists on a calm surface. */
+  body::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: min(56rem, 110svh);
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 45% 60% at 90% 22%, #c7f5edaa, transparent),
+      radial-gradient(ellipse 50% 65% at 67% 14%, #d8d1ffaa, transparent),
+      radial-gradient(ellipse 45% 52% at 5% 32%, #dfebffb0, transparent),
+      linear-gradient(#fff, transparent);
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    font-weight: 650;
+  }
+
+  ::selection { background: #d7d1ff; color: var(--color-ink); }
+  :focus-visible { outline: 3px solid var(--color-brand); outline-offset: 4px; }
+  button:enabled, select:enabled { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: 0.6; }
+}
+
+@layer components {
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.68rem 0.95rem;
+    background-color: white;
+    border: 1px solid #cdd3e5;
+    border-radius: var(--radius-control);
+    box-shadow: 0 2px 5px #24256106;
+  }
+  .field:focus { border-color: var(--color-brand); outline: 3px solid #5142da26; outline-offset: 0; }
+  .field[aria-invalid="true"] { border-color: var(--color-danger); }
+  html:has(dialog[open]) { overflow: hidden; }
+  .request-modal {
+    margin: auto;
+    border: none;
+    border-radius: 1.5rem;
+    color: var(--color-ink);
+    width: min(34rem, 100% - 2rem);
+    max-height: 90dvh;
+    overscroll-behavior: contain;
+    box-shadow: 0 30px 100px #12103445;
+  }
+  .request-modal::backdrop { background: #10143166; backdrop-filter: blur(7px); }
+  @media (prefers-reduced-motion: no-preference) {
+    .request-modal[open] { animation: rise 280ms var(--ease-glide); }
+  }
+  .page-shell {
+    width: min(76rem, 100% - clamp(2.5rem, 9vw, 8rem));
+    margin-inline: auto;
+  }
+
+  .surface-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .button-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius-control);
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(115deg, #6250ed, var(--color-brand) 55%, #4935c9);
+    box-shadow: inset 0 1px 1px #ffffff52, 0 6px 16px -5px #4832c778;
+    transition: transform 220ms var(--ease-glide), box-shadow 220ms;
+  }
+
+  @media (hover: hover) {
+    .button-primary:enabled:hover {
+      transform: translateY(-2px);
+      box-shadow: inset 0 1px 1px #ffffff52, 0 10px 22px -6px #4932c795;
+    }
+  }
+
+  .button-primary:enabled:active { transform: translateY(1px); }
+
+  .accent-text {
+    color: var(--color-brand);
+    @supports (background-clip: text) {
+      background: linear-gradient(105deg, #503bd7 12%, #434ed6 55%, #096e87);
+      background-clip: text;
+      color: transparent;
+    }
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  50% { transform: translateY(-7px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .enter { animation: rise 650ms var(--ease-glide) both; }
+  .float-art { animation: float 6s ease-in-out infinite; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button-primary { transition: none; transform: none !important; }
+}
+
+@media (forced-colors: active) {
+  .accent-text { background: none; color: CanvasText; }
+}
